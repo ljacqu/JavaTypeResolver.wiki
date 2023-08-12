@@ -12,7 +12,7 @@ Note to self on how to release the project.
 - Dependencies branch merged (or intentionally not)
 
 ### Preparation
-- Clone new copy: `git clone git@github.com:ljacqu/JavaTypeResolver.git javatypersv-release && cd jtresolver-release`
+- Clone new copy: `git clone git@github.com:ljacqu/JavaTypeResolver.git typeresolver-release && cd typeresolver-release`
   - If this fails (access denied), probably the SSH key for GitHub is not properly set up. Do not clone with the https URL as it may create issues in the releasing process later on!
 - Not releasing from master? Run `git fetch && git switch other-branch`, otherwise go to next point
 - Create new branch `git checkout -b release && git push --set-upstream origin release`
