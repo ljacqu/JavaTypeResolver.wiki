@@ -4,7 +4,7 @@ Note to self on how to release the project.
 ### Preconditions
 - Java 8 is default version `java -version`
 - `gpg` command available on machine
-- gpg + Github SSH key known
+- gpg + Github SSH key known (to check: `ssh git@github.com`)
 - Login details for ossrh repo and gpg key present in /.m2/settings.xml (must match repo ID of pom.xml)
 - Latest build successful (see [GitHub actions](https://github.com/ljacqu/JavaTypeResolver/actions?query=branch%3Amaster))
 - Ensure that Javadoc can be generated without errors: `mvn javadoc:javadoc`
