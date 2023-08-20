@@ -1,7 +1,7 @@
 Note to self on how to release the project.
 
 # Release process
-### Preconditions
+## Preconditions
 - Java 8 is default version `java -version`
 - `gpg` command available on machine
 - gpg + Github SSH key known (to check: `ssh git@github.com`)
@@ -11,7 +11,7 @@ Note to self on how to release the project.
 - No local changes
 - Dependencies branch merged (or intentionally not)
 
-### Preparation
+## Preparation
 - Clone new copy: `git clone git@github.com:ljacqu/JavaTypeResolver.git typeresolver-release && cd typeresolver-release`
   - If this fails (access denied), probably the SSH key for GitHub is not properly set up. Do not clone with the https URL as it may create issues in the releasing process later on!
 - Not releasing from master? Run `git fetch && git switch other-branch`, otherwise go to next point
@@ -19,24 +19,29 @@ Note to self on how to release the project.
 - Check right Git author settings `git config user.name && git config user.email`
   - Otherwise change them with `git config --global user.name ljacqu && git config --global user.email ljacqu@users.noreply.github.com`
 
-### Prepare release
+## Prepare release
 - `mvn release:prepare -P release`
 - Use dryRun to test: `mvn release:prepare -P release -DdryRun=true`
 
-If it failed:
+<details>
+  <summary>If it failed:</summary>
+
 - `mvn release:rollback -P release`
 - delete remote branch: `git push origin :<tag-name>` 
 - delete the [release tag](https://github.com/ljacqu/JavaTypeResolver/tags) if it was created
 - delete the local checkout
 
-### Perform release
+</details>
+
+## Perform release
 - `mvn release:perform -P release`
 - merge `release` branch into master, delete `release`
 - delete project copy
 
-### Check release success
+## Check release success
 - Check on https://oss.sonatype.org/#nexus-search;gav~ch.jalu~typeresolver~~~
 
-### Project cleanup
-- Close GitHub milestone
+## Project cleanup
+- Close GitHub [milestone](https://github.com/ljacqu/JavaTypeResolver/milestones)
+- Create a [release](https://github.com/ljacqu/JavaTypeResolver/releases) entry
 - Update version in README and add entry to changelog
