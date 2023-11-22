@@ -2,6 +2,7 @@ Note to self on how to release the project.
 
 # Release process
 ## Preconditions
+- `NumberTypesTest#shouldSupportAllJdkNumberTypes` passes (must be run locally outside of Maven)
 - Java 8 is default version `java -version`
 - `gpg` command available on machine
 - gpg + Github SSH key known (to check: `ssh git@github.com`)
