@@ -4,7 +4,7 @@ Note to self on how to release the project.
 ## Preconditions
 - `NumberTypesTest#shouldSupportAllJdkNumberTypes` passes (must be run locally outside of Maven)
 - Java 8 is default version `java -version`
-- `gpg` command available on machine: `where gpg`
+- `gpg` command available on machine: `whereis gpg`
 - gpg + Github SSH key known (to check: `ssh git@github.com`)
 - Login details for ossrh repo and gpg key present in /.m2/settings.xml (must match repo ID of pom.xml)
   - https://oss.sonatype.org/#profile;User%20Token
