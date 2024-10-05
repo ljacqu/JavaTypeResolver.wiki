@@ -4,9 +4,10 @@ Note to self on how to release the project.
 ## Preconditions
 - `NumberTypesTest#shouldSupportAllJdkNumberTypes` passes (must be run locally outside of Maven)
 - Java 8 is default version `java -version`
-- `gpg` command available on machine
+- `gpg` command available on machine: `where gpg`
 - gpg + Github SSH key known (to check: `ssh git@github.com`)
 - Login details for ossrh repo and gpg key present in /.m2/settings.xml (must match repo ID of pom.xml)
+  - https://oss.sonatype.org/#profile;User%20Token
 - Latest build successful (see [GitHub actions](https://github.com/ljacqu/JavaTypeResolver/actions?query=branch%3Amaster))
 - Ensure that Javadoc can be generated without errors: `mvn javadoc:javadoc`
 - No local changes
@@ -22,6 +23,7 @@ Note to self on how to release the project.
 
 ## Prepare release
 - `mvn release:prepare -P release`
+  - Specify tag name as `v0.2.0` (for version 0.2.0)
 - Use dryRun to test: `mvn release:prepare -P release -DdryRun=true`
 
 <details>
